@@ -13,8 +13,8 @@ class Solution {
             return;
         }
         l.add(nums[i]);
-        func(i + 1, nums, list, l);
-        l.remove(l.size() - 1);
-        func(i + 1, nums, list, l);
+        func(i + 1, nums, list, l); // To add element 
+        l.remove(l.size() - 1); // To remove element
+        func(i + 1, nums, list, l); // remove in used to skip the element and add the next elements
     }
 }
