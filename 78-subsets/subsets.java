@@ -1,17 +1,20 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> list = new ArrayList<>();
-        list.add(new ArrayList<>());
-        for(int i = 0; i < nums.length; i++)
-        {
-            int size = list.size();
-            for(int j = 0; j < size; j++)
-            {
-                List<Integer> temp = new ArrayList<>(list.get(j));
-                temp.add(nums[i]);
-                list.add(temp);
-            }
-        }        
+        List<Integer> l = new ArrayList<>();
+        func(0, nums, list, l);
         return list;
+    }
+    public static void func(int i, int nums[], List<List<Integer>> list, List<Integer> l)
+    {
+        if(i == nums.length)
+        {
+            list.add(new ArrayList<>(l));
+            return;
+        }
+        l.add(nums[i]);
+        func(i + 1, nums, list, l);
+        l.remove(l.size() - 1);
+        func(i + 1, nums, list, l);
     }
 }
