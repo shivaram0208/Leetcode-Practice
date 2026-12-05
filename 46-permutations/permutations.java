@@ -1,27 +1,28 @@
 class Solution {
     public List<List<Integer>> permute(int[] nums) {
-        int f = 1, i = 0;
-        int len = nums.length;
-        for(int a = 2; a <= len; a++)
-            f *= a;
-        List<List<Integer>> list = new ArrayList<>();
-        list.add(new ArrayList<>());
-        for(int a : nums)
-            list.get(0).add(a);
-        while(list.size() < f && i < list.size())
+        List<List<Integer>> res = new ArrayList<>();
+        List<Integer> list = new ArrayList<>();
+        boolean check[] = new boolean[nums.length];
+        func(nums, list, res, check);
+        return res;
+    }
+    public static void func(int arr[], List<Integer> list, List<List<Integer>> res, boolean check[])
+    {
+        if(list.size() == arr.length)
         {
-            for(int j = 0; j < list.get(i).size(); j++)
-            {
-                for(int k = j + 1; k < list.get(i).size(); k++)
-                {
-                    ArrayList<Integer> l = new ArrayList<>(list.get(i));
-                    Collections.swap(l, j, k);
-                    if(!list.contains(l))
-                        list.add(l);
-                }
-            }
-            i++;
+            res.add(new ArrayList<>(list));
+            return;
         }
-        return list;
+        for(int i = 0; i < arr.length; i++)
+        {
+            if(!check[i])
+            {
+                check[i] = true;
+                list.add(arr[i]);
+                func(arr, list, res, check);
+                list.remove(list.size() - 1);
+                check[i] = false;
+            }
+        }
     }
 }
